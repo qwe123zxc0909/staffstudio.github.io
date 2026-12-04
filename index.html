@@ -968,16 +968,7 @@
 
         .music-panel.open { right: 0; }
 
-        /* SOUNDCLOUD-ПЛЕЕР */
-        .sc-embed {
-            width: 100%;
-            border: 0;
-            border-radius: 14px;
-            display: block;
-            background: #0b0d10;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
+        /* YOUTUBE-ПРЕВЬЮ */
         .yt-thumb {
             position: relative;
             display: block;
@@ -2218,14 +2209,15 @@
         </div>
 
 
-        <iframe class="sc-embed"
-                title="Плейлист KV0LT в SoundCloud"
-                width="100%"
-                height="380"
-                scrolling="no"
-                frameborder="no"
-                allow="autoplay"
-                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fqwe123zxc0909%2Fsets%2Fkv0lt&color=%234f8eff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+        <a class="yt-thumb"
+           href="https://www.youtube.com/playlist?list=PLONSBpRPaIKk"
+           target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/AmwcHJD2uvI/maxresdefault.jpg"
+                 alt="Плейлист KV0LT"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/AmwcHJD2uvI/hqdefault.jpg'">
+            <span class="yt-play"><i class="fas fa-play"></i></span>
+        </a>
 
         <div class="playlist-links">
             <a class="playlist-link"
