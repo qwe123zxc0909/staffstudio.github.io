@@ -968,9 +968,19 @@
 
         .music-panel.open { right: 0; }
 
-        /* YOUTUBE-ПЛЕЕР */
-        .yt-frame {
+        /* SOUNDCLOUD-ПЛЕЕР */
+        .sc-embed {
+            width: 100%;
+            border: 0;
+            border-radius: 14px;
+            display: block;
+            background: #0b0d10;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .yt-thumb {
             position: relative;
+            display: block;
             width: 100%;
             aspect-ratio: 16 / 9;
             border-radius: 14px;
@@ -978,6 +988,52 @@
             background: #000;
             border: 1px solid rgba(79, 142, 255, 0.15);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .yt-thumb:hover {
+            border-color: rgba(255, 70, 70, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .yt-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.82);
+            transition: filter 0.25s ease, transform 0.35s ease;
+        }
+
+        .yt-thumb:hover img {
+            filter: brightness(1);
+            transform: scale(1.04);
+        }
+
+        .yt-play {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+        }
+
+        .yt-play i {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 20px;
+            color: #fff;
+            background: rgba(214, 0, 0, 0.9);
+            padding-left: 4px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease;
+        }
+
+        .yt-thumb:hover .yt-play i {
+            transform: scale(1.08);
         }
 
         .yt-embed {
@@ -2162,15 +2218,14 @@
         </div>
 
 
-        <div class="yt-frame">
-            <iframe class="yt-embed"
-                    src="https://www.youtube.com/embed/videoseries?list=PLONSBpRPaIKk&rel=0&playsinline=1"
-                    title="Плейлист KV0LT"
-                    frameborder="0"
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    allowfullscreen
-                    loading="lazy"></iframe>
-        </div>
+        <iframe class="sc-embed"
+                title="Плейлист KV0LT в SoundCloud"
+                width="100%"
+                height="380"
+                scrolling="no"
+                frameborder="no"
+                allow="autoplay"
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fqwe123zxc0909%2Fsets%2Fkv0lt&color=%234f8eff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
 
         <div class="playlist-links">
             <a class="playlist-link"
