@@ -968,6 +968,139 @@
 
         .music-panel.open { right: 0; }
 
+        /* Встроенный плейлист YouTube внутри панели */
+        .playlist-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .playlist-embed {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .playlist-cover {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            background:
+                radial-gradient(120% 120% at 18% 0%, rgba(130, 70, 210, 0.45), transparent 62%),
+                radial-gradient(120% 120% at 88% 100%, rgba(30, 90, 200, 0.42), transparent 62%),
+                linear-gradient(160deg, #12101e, #07060f);
+            transition: opacity 0.35s ease;
+        }
+
+        .playlist-cover.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .playlist-cover > .fab {
+            font-size: 26px;
+            color: #ff4d4d;
+            filter: drop-shadow(0 0 12px rgba(255, 60, 60, 0.55));
+        }
+
+        .playlist-name {
+            font-family: var(--pixel);
+            font-size: 1rem;
+            color: #e6e0ff;
+            letter-spacing: 1px;
+        }
+
+        .playlist-meta {
+            font-family: var(--pixel-cyr);
+            font-size: 0.7rem;
+            color: #8b86a8;
+            letter-spacing: 1px;
+        }
+
+        .playlist-play {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-family: var(--pixel-cyr);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #ddd4ff;
+            background: rgba(120, 90, 255, 0.18);
+            border: 1px solid rgba(140, 110, 255, 0.4);
+        }
+
+        .playlist-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 14px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            color: #ffd9d9;
+            background: linear-gradient(135deg, rgba(120, 20, 30, 0.75), rgba(60, 10, 20, 0.85));
+            border: 1px solid rgba(255, 90, 90, 0.35);
+            transition: 0.25s;
+        }
+
+        .playlist-link--spotify {
+            color: #d8ffe9;
+            background: linear-gradient(135deg, rgba(20, 90, 55, 0.75), rgba(10, 45, 28, 0.85));
+            border-color: rgba(60, 220, 130, 0.35);
+        }
+
+        .playlist-link.playlist-link--spotify i {
+            color: #1ed760;
+        }
+
+        .playlist-link--spotify:hover {
+            border-color: rgba(60, 230, 140, 0.65);
+            box-shadow: 0 0 26px rgba(30, 215, 96, 0.28);
+            color: #ffffff;
+        }
+
+        .playlist-link i {
+            color: #ff4d4d;
+            font-size: 1.1rem;
+        }
+
+        .playlist-link:hover {
+            border-color: rgba(255, 120, 120, 0.6);
+            box-shadow: 0 0 26px rgba(200, 40, 60, 0.3);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .playlist-hint {
+            margin-top: 10px;
+            font-size: 0.7rem;
+            font-family: var(--pixel-cyr);
+            color: var(--muted);
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
         .music-panel .panel-header {
             display: flex;
             justify-content: space-between;
@@ -1573,7 +1706,7 @@
                 padding: 1.4rem 1.1rem;
                 border-radius: 24px 0 0 24px;
             }
-            .music-panel.open { right: 0; }
+        .music-panel.open { right: 0; }
 
             .music-toggle-btn {
                 padding: 8px 10px;
@@ -1878,56 +2011,43 @@
     <!-- ============================================================ -->
     <div class="music-panel" id="musicPanel">
         <div class="panel-header">
-            <h3><i class="fas fa-record-vinyl"></i> Проигрыватель</h3>
+            <h3><i class="fas fa-record-vinyl"></i> Плейлист</h3>
             <button class="close-btn" id="closeMusicPanel">
                 <i class="fas fa-times"></i>
             </button>
         </div>
 
-        <div class="vinyl-player">
-            <div class="vinyl-disc" id="vinylDisc">
-                <div class="center-label">
-                    <i class="fas fa-music"></i>
-                </div>
-            </div>
-            <div class="current-track-name" id="currentTrackDisplay">
-                <span class="placeholder">выберите трек</span>
-            </div>
-        </div>
 
-        <div class="player-controls">
-            <button id="prevTrack" title="Предыдущий">
-                <i class="fas fa-step-backward"></i>
-            </button>
-            <button class="play-btn" id="playPauseBtn" title="Воспроизвести/Пауза">
-                <i class="fas fa-play"></i>
-            </button>
-            <button id="nextTrack" title="Следующий">
-                <i class="fas fa-step-forward"></i>
-            </button>
-        </div>
+        <div class="playlist-frame">
+            <iframe class="playlist-embed"
+                    title="Плейлист KV0LT"
+                    src="https://www.youtube.com/embed/videoseries?list=PLONSBpRPaIKk&rel=0"
+                    frameborder="0"
+                    allowfullscreen
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    loading="lazy"></iframe>
 
-        <!-- ПРОГРЕСС-БАР -->
-        <div class="progress-wrap" id="progressWrap" title="Перемотка">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-        <div class="time-row">
-            <span id="timeCur">0:00</span>
-            <span id="timeDur">0:00</span>
-        </div>
-
-        <div class="volume-control">
-            <i class="fas fa-volume-down"></i>
-            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <i class="fas fa-volume-up"></i>
-        </div>
-
-        <div class="track-list" id="trackList">
-            <div class="empty-tracks">
-                <i class="fas fa-headphones"></i>
-                Загрузите mp3 файлы в папку music/
+            <div class="playlist-cover" id="playlistCover">
+                <i class="fab fa-youtube"></i>
+                <div class="playlist-name">KV0LT</div>
+                <div class="playlist-meta">плейлист · 165 треков</div>
+                <span class="playlist-play"><i class="fas fa-play"></i> включить здесь</span>
             </div>
         </div>
+
+        <a class="playlist-link"
+           href="https://music.youtube.com/playlist?list=PLONSBpRPaIKk"
+           target="_blank" rel="noopener">
+            <i class="fab fa-youtube"></i> Открыть плейлист KV0LT
+        </a>
+        <div class="playlist-hint">Если плеер не грузится — откроется в YouTube Music</div>
+
+        <a class="playlist-link playlist-link--spotify"
+           href="https://open.spotify.com/playlist/74Kb5fKOb93sE2irh7Odjn?si=56fc4d656ed1462c"
+           target="_blank" rel="noopener">
+            <i class="fab fa-spotify"></i> Открыть плейлист на Spotify
+        </a>
+        <div class="playlist-hint">На Spotify свежее</div>
     </div>
 
     <!-- КНОПКА ОТКРЫТИЯ ПАНЕЛИ МУЗЫКИ -->
@@ -2030,12 +2150,6 @@
             <a href="http://www.youtube.com/@qwegosha" target="_blank" class="link-item link-gradient">
                 <span class="icon"><i class="fab fa-youtube"></i></span>
                 <span class="label">YouTube</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://open.spotify.com/playlist/74Kb5fKOb93sE2irh7Odjn?si=56fc4d656ed1462c" target="_blank" class="link-item link-gradient">
-                <span class="icon"><i class="fab fa-spotify"></i></span>
-                <span class="label">Spotify</span>
                 <i class="fas fa-arrow-right arrow"></i>
             </a>
 
@@ -2358,50 +2472,22 @@
         });
 
         // ================================================================
-        // МУЗЫКАЛЬНЫЙ ПЛЕЕР
+        // ПАНЕЛЬ МУЗЫКИ — ПЛЕЙЛИСТ SPOTIFY
         // ================================================================
-        const trackFiles = [
-            '5opka_MellSher_-_XXL_79340095.mp3',
-            'B小町 ルビー、有馬かな、MEMちょ — Bのリベンジ (www.lightaudio.ru).mp3',
-            'C418_-_Aria_Math_78407789.mp3',
-            'CHANMINA — TEST ME [Oshi no Ko] (www.lightaudio.ru).mp3',
-            'Foxbeard101_-_VERACE_-_Na_bolshom_vozdushnom_share_FULL_GAY_REMIX_77980319 (1).mp3',
-            'Krujella_-_Tampony_79108370.mp3',
-            'Little Big - Go Bananas.mp3',
-            'Los_Del_Rio_-_Macarena_73074770.mp3',
-            'Lvbel_C5_-_COOOK_PARDON_79814892.mp3',
-            'MellSher_5opka_-_Kinoshka_75770701.mp3',
-            'Mia_Boyka_-_JEksponat_81528350.mp3',
-            'Simon_Viklund_-_Tick_Tock_77621636.mp3',
-            'SpotiDownloader.com - Campus - Sven Lindvall.mp3',
-            'YAKOR_-_LYASHKIVKUSNYASHKI_prodby_Kolji_80951208.mp3',
-            'evrogejj_-_My_pidory__79460610.mp3',
-            'natori — Serenade (Oshi no Ko TV-3 ED) (www.lightaudio.ru).mp3',
-            'Наверное Поэт, Якоръ - #СДВГ (hitmos.fm).mp3',
-            '可愛くてごめん_feat._ちゅーたん_CV_早見沙織__HoneyWorks.mp3'
-        ];
-
         const panel = document.getElementById('musicPanel');
         const openBtn = document.getElementById('openMusicPanel');
         const closeBtn = document.getElementById('closeMusicPanel');
-        const trackListEl = document.getElementById('trackList');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const prevBtn = document.getElementById('prevTrack');
-        const nextBtn = document.getElementById('nextTrack');
-        const volumeSlider = document.getElementById('volumeSlider');
-        const vinylDisc = document.getElementById('vinylDisc');
-        const currentTrackDisplay = document.getElementById('currentTrackDisplay');
-        const progressWrap = document.getElementById('progressWrap');
-        const progressBar = document.getElementById('progressBar');
-        const timeCur = document.getElementById('timeCur');
-        const timeDur = document.getElementById('timeDur');
-
-        let currentTrackIndex = -1;
-        let audio = null;
-        let isPlaying = false;
 
         openBtn.addEventListener('click', () => panel.classList.add('open'));
         closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+        // обложка плейлиста: по клику запускаем встроенный плеер
+        const playlistCover = document.getElementById('playlistCover');
+        if (playlistCover) {
+            playlistCover.addEventListener('click', () => {
+                playlistCover.classList.add('is-hidden');
+            });
+        }
 
         document.addEventListener('click', (e) => {
             if (panel.classList.contains('open') &&
@@ -2410,203 +2496,6 @@
                 panel.classList.remove('open');
             }
         });
-
-        function fmtTime(s) {
-            if (!isFinite(s) || s < 0) return '0:00';
-            const m = Math.floor(s / 60);
-            const sec = Math.floor(s % 60).toString().padStart(2, '0');
-            return `${m}:${sec}`;
-        }
-
-        function resetProgress() {
-            progressBar.style.width = '0%';
-            timeCur.textContent = '0:00';
-            timeDur.textContent = '0:00';
-        }
-
-        // перемотка по клику на прогресс-бар
-        progressWrap.addEventListener('click', (e) => {
-            if (!audio || !audio.duration) return;
-            const rect = progressWrap.getBoundingClientRect();
-            const pct = (e.clientX - rect.left) / rect.width;
-            audio.currentTime = pct * audio.duration;
-        });
-
-        function loadTracks() {
-            trackListEl.innerHTML = '';
-
-            if (trackFiles.length === 0) {
-                trackListEl.innerHTML = `
-                    <div class="empty-tracks">
-                        <i class="fas fa-headphones"></i>
-                        Нет треков в папке music/
-                    </div>
-                `;
-                return;
-            }
-
-            trackFiles.forEach((file, index) => {
-                const displayName = file.replace(/\.mp3$/i, '');
-                const item = document.createElement('div');
-                item.className = 'track-item';
-                item.dataset.index = index;
-
-                item.innerHTML = `
-                    <span class="track-number">${String(index + 1).padStart(2, '0')}</span>
-                    <span class="track-name">${displayName}</span>
-                    <span class="track-status"><i class="fas fa-play"></i></span>
-                `;
-
-                item.addEventListener('click', () => {
-                    playTrack(index);
-                });
-
-                trackListEl.appendChild(item);
-            });
-        }
-
-        function playTrack(index) {
-            const file = trackFiles[index];
-            if (!file) return;
-
-            if (audio) {
-                audio.pause();
-                audio = null;
-            }
-
-            audio = new Audio(`music/${file}`);
-            audio.volume = parseFloat(volumeSlider.value);
-            audio.play().catch(e => {
-                console.log('Ошибка воспроизведения:', e);
-                setTimeout(() => {
-                    audio.play().catch(() => {});
-                }, 2000);
-            });
-
-            isPlaying = true;
-            currentTrackIndex = index;
-            vinylDisc.classList.add('spinning');
-            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-
-            const displayName = file.replace(/\.mp3$/i, '');
-            currentTrackDisplay.textContent = displayName;
-
-            resetProgress();
-
-            // прогресс и время
-            audio.addEventListener('loadedmetadata', () => {
-                timeDur.textContent = fmtTime(audio.duration);
-            });
-
-            audio.addEventListener('timeupdate', () => {
-                if (audio && audio.duration) {
-                    progressBar.style.width = (audio.currentTime / audio.duration * 100) + '%';
-                    timeCur.textContent = fmtTime(audio.currentTime);
-                }
-            });
-
-            document.querySelectorAll('.track-item').forEach((el, i) => {
-                el.classList.toggle('active', i === index);
-                const status = el.querySelector('.track-status');
-                if (i === index) {
-                    status.innerHTML = '<i class="fas fa-volume-up"></i>';
-                } else {
-                    status.innerHTML = '<i class="fas fa-play"></i>';
-                }
-            });
-
-            audio.addEventListener('ended', () => {
-                isPlaying = false;
-                vinylDisc.classList.remove('spinning');
-                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-                document.querySelectorAll('.track-item').forEach(el => {
-                    el.classList.remove('active');
-                    const status = el.querySelector('.track-status');
-                    status.innerHTML = '<i class="fas fa-play"></i>';
-                });
-                currentTrackDisplay.innerHTML = '<span class="placeholder">выберите трек</span>';
-                resetProgress();
-            });
-        }
-
-        function togglePlayPause() {
-            if (!audio) {
-                if (trackFiles.length > 0) {
-                    playTrack(0);
-                }
-                return;
-            }
-
-            if (isPlaying) {
-                audio.pause();
-                isPlaying = false;
-                vinylDisc.classList.remove('spinning');
-                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-                document.querySelectorAll('.track-item').forEach((el, i) => {
-                    if (i === currentTrackIndex) {
-                        const status = el.querySelector('.track-status');
-                        status.innerHTML = '<i class="fas fa-pause"></i>';
-                    }
-                });
-            } else {
-                audio.play().catch(e => console.log('Ошибка:', e));
-                isPlaying = true;
-                vinylDisc.classList.add('spinning');
-                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-                document.querySelectorAll('.track-item').forEach((el, i) => {
-                    if (i === currentTrackIndex) {
-                        const status = el.querySelector('.track-status');
-                        status.innerHTML = '<i class="fas fa-volume-up"></i>';
-                    }
-                });
-            }
-        }
-
-        function nextTrack() {
-            if (trackFiles.length === 0) return;
-            const nextIndex = (currentTrackIndex + 1) % trackFiles.length;
-            playTrack(nextIndex);
-        }
-
-        function prevTrack() {
-            if (trackFiles.length === 0) return;
-            const prevIndex = (currentTrackIndex - 1 + trackFiles.length) % trackFiles.length;
-            playTrack(prevIndex);
-        }
-
-        volumeSlider.addEventListener('input', (e) => {
-            if (audio) {
-                audio.volume = parseFloat(e.target.value);
-            }
-        });
-
-        playPauseBtn.addEventListener('click', togglePlayPause);
-        nextBtn.addEventListener('click', nextTrack);
-        prevBtn.addEventListener('click', prevTrack);
-
-        document.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT') return;
-            if (e.code === 'Space') {
-                e.preventDefault();
-                togglePlayPause();
-            }
-            if (e.code === 'ArrowRight') {
-                e.preventDefault();
-                nextTrack();
-            }
-            if (e.code === 'ArrowLeft') {
-                e.preventDefault();
-                prevTrack();
-            }
-        });
-
-        loadTracks();
-
-        if (trackFiles.length > 0) {
-            const firstFile = trackFiles[0];
-            const preloadAudio = new Audio(`music/${firstFile}`);
-            preloadAudio.preload = 'metadata';
-        }
 
         // ================================================================
         // ПАНЕЛЬ ВОСПОМИНАНИЙ
