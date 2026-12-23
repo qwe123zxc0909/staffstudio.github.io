@@ -57,7 +57,7 @@
         body {
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
-            min-height: 100dvh; /* dynamic viewport для мобильных (без адресной строки) */
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -311,6 +311,21 @@
                 transform: translate(-50%, -50%) scale(35);
                 opacity: 0;
             }
+        }
+
+        /* ============================================================ */
+        /* ПЕРЕХОД НА 3 СТРАНИЦУ — «ВЗЛОМ» (ЗЕЛЁНЫЙ ВАРП) */
+        /* ============================================================ */
+        .transition-overlay.hack {
+            background: radial-gradient(circle at 50% 50%, rgba(30, 120, 60, 0.14), rgba(3, 8, 5, 0.94) 70%);
+        }
+
+        .transition-overlay.hack .streak {
+            background: linear-gradient(to top, transparent, rgba(74, 222, 128, 0.85), transparent);
+        }
+
+        .transition-overlay.hack .flash {
+            background: radial-gradient(circle, rgba(210, 255, 225, 0.95), rgba(74, 222, 128, 0.45) 40%, transparent 70%);
         }
 
         /* ============================================================ */
@@ -1659,7 +1674,7 @@
 <body>
 
     <!-- КНОПКА-ВЗЛОМ (слева сверху) -->
-    <a href="page3.html" class="hack-btn" title="взлом">
+    <a href="page3.html" class="hack-btn" id="goToHack" title="взлом">
         <i class="fas fa-terminal"></i>
     </a>
 
@@ -2105,18 +2120,31 @@
 
         let isLeaving = false;
 
-        document.getElementById('goToArchive').addEventListener('click', function() {
+        // общий плавный переход (варп-прыжок)
+        function warpTo(url, withHackStyle = false) {
             if (isLeaving) return; // защита от двойного клика
             isLeaving = true;
 
             const container = document.getElementById('mainContainer');
             container.classList.add('leaving');
             overlay.classList.add('active');
+            if (withHackStyle) overlay.classList.add('hack');
             document.body.classList.add('zooming');
 
             setTimeout(() => {
-                window.location.href = 'page2.html';
+                window.location.href = url;
             }, 1100);
+        }
+
+        // переход на 2 страницу (архив)
+        document.getElementById('goToArchive').addEventListener('click', function() {
+            warpTo('page2.html');
+        });
+
+        // переход на 3 страницу (взлом)
+        document.getElementById('goToHack').addEventListener('click', function(e) {
+            e.preventDefault();
+            warpTo('page3.html', true);
         });
 
         // ================================================================
