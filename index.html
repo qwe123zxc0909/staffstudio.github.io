@@ -74,6 +74,10 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
+        body.screen-open {
+            overflow: hidden;
+        }
+
         body::before {
             content: '';
             position: fixed;
@@ -174,7 +178,7 @@
         .container {
             position: relative;
             z-index: 2;
-            max-width: 560px;
+            max-width: 580px;
             width: 100%;
             border-radius: 2rem;
             padding: 2.6rem 2.2rem 2rem;
@@ -210,7 +214,7 @@
         }
 
         /* ============================================================ */
-        /* ПЕРЕХОД НА 2 СТРАНИЦУ — ВАРП-ПРЫЖОК */
+        /* ПЕРЕХОДЫ — ВАРП-ПРЫЖОК */
         /* ============================================================ */
         .container.leaving {
             animation: warpOut 1s cubic-bezier(0.55, 0, 0.85, 0.45) forwards;
@@ -333,7 +337,7 @@
         /* ============================================================ */
         .studio {
             font-family: var(--ui-font);
-            font-size: 1.35rem;
+            font-size: 1.45rem;
             font-weight: 800;
             letter-spacing: 0.5px;
             line-height: 1.4;
@@ -395,6 +399,389 @@
         }
 
         /* ============================================================ */
+        /* ХАБ-ВКЛАДКИ — РАЗВОРАЧИВАЮТСЯ НА ВЕСЬ ЭКРАН */
+        /* ============================================================ */
+        .hub-caption {
+            font-family: var(--ui-font);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 0.9rem;
+            color: #3a5a7a;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+            animation: fadeUp 0.55s ease-out 0.24s backwards;
+        }
+
+        .hub-caption::before,
+        .hub-caption::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #1a2840, transparent);
+        }
+
+        .hub-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 0 0 1.6rem;
+        }
+
+        .hub-tab {
+            --tab-accent: var(--blue);
+            --tab-accent2: var(--blue-soft);
+            --tab-border: rgba(79, 142, 255, 0.25);
+            --tab-glow: rgba(30, 80, 180, 0.35);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 0.95rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--tab-border);
+            background: linear-gradient(135deg, rgba(20, 28, 42, 0.78), rgba(12, 17, 28, 0.72));
+            color: var(--text);
+            font-family: var(--ui-font);
+            cursor: pointer;
+            text-align: left;
+            overflow: hidden;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: fadeUp 0.55s ease-out backwards;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .hub-tab:nth-child(1) { animation-delay: 0.28s; }
+        .hub-tab:nth-child(2) { animation-delay: 0.33s; }
+        .hub-tab:nth-child(3) { animation-delay: 0.38s; }
+
+        /* блик при наведении */
+        .hub-tab::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 70%; height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+            pointer-events: none;
+        }
+
+        .hub-tab:hover::before { left: 160%; }
+
+        .hub-tab:hover {
+            transform: translateY(-3px);
+            border-color: var(--tab-accent);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 28px var(--tab-glow);
+            background: linear-gradient(135deg, rgba(24, 34, 52, 0.86), rgba(14, 20, 34, 0.8));
+        }
+
+        .hub-tab:active {
+            transform: translateY(-1px) scale(0.995);
+        }
+
+        .hub-tab--me {
+            --tab-accent: #6fcf7a;
+            --tab-accent2: #b07cff;
+            --tab-border: rgba(58, 122, 74, 0.5);
+            --tab-glow: rgba(60, 160, 90, 0.28);
+            background: linear-gradient(135deg, rgba(15, 42, 31, 0.74), rgba(31, 18, 53, 0.74));
+        }
+
+        .hub-tab--me:hover {
+            background: linear-gradient(135deg, rgba(18, 52, 38, 0.85), rgba(38, 22, 64, 0.85));
+        }
+
+        .hub-tab--staff {
+            --tab-accent: var(--blue);
+            --tab-accent2: var(--blue-soft);
+            --tab-border: rgba(79, 142, 255, 0.28);
+            --tab-glow: rgba(60, 120, 255, 0.28);
+        }
+
+        .hub-tab--friends {
+            --tab-accent: #b8b8c4;
+            --tab-accent2: #ffffff;
+            --tab-border: rgba(90, 90, 105, 0.45);
+            --tab-glow: rgba(120, 120, 140, 0.2);
+            background: linear-gradient(135deg, rgba(10, 10, 13, 0.85), rgba(0, 0, 0, 0.72));
+        }
+
+        .hub-tab--friends:hover {
+            background: linear-gradient(135deg, rgba(20, 20, 26, 0.9), rgba(8, 8, 10, 0.82));
+            border-color: rgba(150, 150, 170, 0.65);
+        }
+
+        .hub-tab-icon {
+            position: relative;
+            z-index: 1;
+            width: 52px; height: 52px;
+            flex-shrink: 0;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 1.25rem;
+            color: var(--tab-accent);
+            transition: 0.3s;
+        }
+
+        .hub-tab:hover .hub-tab-icon {
+            transform: scale(1.06) rotate(-4deg);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 20px var(--tab-glow);
+        }
+
+        .hub-tab-body {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .hub-tab-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            line-height: 1.3;
+            background: linear-gradient(135deg, var(--tab-accent), var(--tab-accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hub-tab-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hub-tab-count {
+            position: relative;
+            z-index: 1;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--tab-accent);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 4px 9px;
+            flex-shrink: 0;
+        }
+
+        .hub-tab-arrow {
+            position: relative;
+            z-index: 1;
+            font-size: 0.75rem;
+            color: var(--muted);
+            transform: translateX(-4px);
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .hub-tab:hover .hub-tab-arrow {
+            color: var(--tab-accent);
+            transform: translateX(0);
+        }
+
+        /* ============================================================ */
+        /* ПОЛНОЭКРАННЫЕ ПАНЕЛИ РАЗДЕЛОВ (РАСКРЫВАЮТСЯ ИЗ ВКЛАДКИ) */
+        /* ============================================================ */
+        .tab-screen {
+            --screen-accent: var(--blue);
+            --screen-accent2: var(--blue-soft);
+            --screen-tint: rgba(30, 60, 120, 0.22);
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse at 50% 0%, var(--screen-tint), transparent 55%),
+                linear-gradient(180deg, rgba(13, 17, 26, 0.975), rgba(8, 10, 15, 0.99));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            visibility: hidden;
+            pointer-events: none;
+            clip-path: inset(50% 50% 50% 50% round 26px);
+            will-change: clip-path;
+        }
+
+        .tab-screen.open {
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .tab-screen[data-screen="me"] {
+            --screen-accent: #6fcf7a;
+            --screen-accent2: #b07cff;
+            --screen-tint: rgba(30, 120, 60, 0.18);
+        }
+
+        .tab-screen[data-screen="staff"] {
+            --screen-accent: #4f8eff;
+            --screen-accent2: #6ab0ff;
+            --screen-tint: rgba(30, 60, 120, 0.24);
+        }
+
+        .tab-screen[data-screen="friends"] {
+            --screen-accent: #b8b8c4;
+            --screen-accent2: #ffffff;
+            --screen-tint: rgba(70, 70, 85, 0.22);
+        }
+
+        .tab-screen-header {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(9, 12, 18, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .tab-back {
+            width: 44px; height: 44px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--screen-accent);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.25s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .tab-back:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--screen-accent);
+            box-shadow: 0 0 18px var(--screen-tint);
+            transform: translateX(-2px);
+        }
+
+        .tab-screen-heading {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .tab-screen-kicker {
+            display: block;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--screen-accent);
+            opacity: 0.85;
+            margin-bottom: 2px;
+        }
+
+        .tab-screen-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tab-screen-count {
+            font-family: var(--ui-font);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--screen-accent);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 5px 11px;
+            border-radius: 30px;
+            flex-shrink: 0;
+        }
+
+        .tab-screen-scroll {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 1.4rem 1.2rem 6rem;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-screen-scroll::-webkit-scrollbar { width: 6px; }
+        .tab-screen-scroll::-webkit-scrollbar-track { background: transparent; }
+        .tab-screen-scroll::-webkit-scrollbar-thumb {
+            background: rgba(79, 142, 255, 0.2);
+            border-radius: 10px;
+            border: none;
+        }
+
+        .tab-screen-body {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .tab-screen .links {
+            margin-bottom: 0;
+        }
+
+        .tab-screen .links > * { animation: none; }
+
+        .tab-screen.open .links > * {
+            animation: fadeUp 0.5s ease-out backwards;
+        }
+
+        .tab-screen.open .links > *:nth-child(1) { animation-delay: 0.10s; }
+        .tab-screen.open .links > *:nth-child(2) { animation-delay: 0.14s; }
+        .tab-screen.open .links > *:nth-child(3) { animation-delay: 0.18s; }
+        .tab-screen.open .links > *:nth-child(4) { animation-delay: 0.22s; }
+        .tab-screen.open .links > *:nth-child(5) { animation-delay: 0.26s; }
+        .tab-screen.open .links > *:nth-child(6) { animation-delay: 0.30s; }
+        .tab-screen.open .links > *:nth-child(7) { animation-delay: 0.34s; }
+        .tab-screen.open .links > *:nth-child(8) { animation-delay: 0.38s; }
+        .tab-screen.open .links > *:nth-child(9) { animation-delay: 0.42s; }
+        .tab-screen.open .links > *:nth-child(10) { animation-delay: 0.46s; }
+        .tab-screen.open .links > *:nth-child(11) { animation-delay: 0.50s; }
+        .tab-screen.open .links > *:nth-child(12) { animation-delay: 0.54s; }
+        .tab-screen.open .links > *:nth-child(13) { animation-delay: 0.58s; }
+        .tab-screen.open .links > *:nth-child(14) { animation-delay: 0.62s; }
+        .tab-screen.open .links > *:nth-child(15) { animation-delay: 0.66s; }
+
+        .tab-screen-note {
+            font-family: var(--ui-font);
+            font-size: 0.74rem;
+            color: var(--muted);
+            text-align: center;
+            letter-spacing: 0.4px;
+            margin-top: 1.4rem;
+        }
+
+        /* ============================================================ */
         /* ССЫЛКИ — КАРТОЧКИ С ИКОНКАМИ И БЛЕСКОМ */
         /* ============================================================ */
         .links {
@@ -407,21 +794,6 @@
         .links > * {
             animation: fadeUp 0.55s ease-out backwards;
         }
-
-        .links > *:nth-child(1) { animation-delay: 0.30s; }
-        .links > *:nth-child(2) { animation-delay: 0.34s; }
-        .links > *:nth-child(3) { animation-delay: 0.38s; }
-        .links > *:nth-child(4) { animation-delay: 0.42s; }
-        .links > *:nth-child(5) { animation-delay: 0.46s; }
-        .links > *:nth-child(6) { animation-delay: 0.50s; }
-        .links > *:nth-child(7) { animation-delay: 0.54s; }
-        .links > *:nth-child(8) { animation-delay: 0.58s; }
-        .links > *:nth-child(9) { animation-delay: 0.62s; }
-        .links > *:nth-child(10) { animation-delay: 0.66s; }
-        .links > *:nth-child(11) { animation-delay: 0.70s; }
-        .links > *:nth-child(12) { animation-delay: 0.74s; }
-        .links > *:nth-child(13) { animation-delay: 0.78s; }
-        .links > *:nth-child(14) { animation-delay: 0.82s; }
 
         .link-item {
             display: flex;
@@ -519,6 +891,7 @@
         .link-gradient:hover {
             border-color: rgba(111, 207, 122, 0.6);
             box-shadow: 0 10px 30px rgba(30, 120, 60, 0.25), 0 0 40px rgba(150, 80, 255, 0.12);
+            background: linear-gradient(135deg, rgba(18, 52, 38, 0.82), rgba(38, 22, 64, 0.82));
         }
 
         .link-gradient .icon {
@@ -1088,7 +1461,8 @@
         .music-panel .panel-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             padding-bottom: 1rem;
             margin-bottom: 1.5rem;
         }
@@ -1096,7 +1470,7 @@
         .music-panel .panel-header h3 {
             color: #b0c8e8;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             letter-spacing: 0.5px;
             display: flex;
             align-items: center;
@@ -1148,6 +1522,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            font-family: 'Inter', sans-serif;
         }
 
         .music-toggle-btn i {
@@ -1208,7 +1583,7 @@
         .memory-panel .memory-header h3 {
             color: rgba(255, 200, 100, 0.5);
             font-weight: 500;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             letter-spacing: 2px;
             display: flex;
             align-items: center;
@@ -1381,8 +1756,17 @@
 
             .container { padding: 2rem 1.2rem 1.6rem; }
 
-            .studio { font-size: 1.1rem; }
-            .nick { font-size: 0.95rem; }
+            .studio { font-size: 1.15rem; }
+
+            .hub-tab { padding: 0.85rem 0.85rem; gap: 12px; border-radius: 18px; }
+            .hub-tab-icon { width: 46px; height: 46px; border-radius: 14px; font-size: 1.1rem; }
+            .hub-tab-title { font-size: 0.95rem; }
+            .hub-tab-sub { font-size: 0.68rem; }
+
+            .tab-screen-header { padding: 0.8rem 0.9rem; gap: 11px; }
+            .tab-back { width: 40px; height: 40px; border-radius: 12px; }
+            .tab-screen-title { font-size: 0.95rem; }
+            .tab-screen-scroll { padding: 1.1rem 0.9rem 6rem; }
 
             .link-item {
                 font-size: 0.85rem;
@@ -1403,7 +1787,7 @@
                 padding: 1.4rem 1.1rem 92px;
                 border-radius: 24px 0 0 24px;
             }
-        .music-panel.open { right: 0; }
+            .music-panel.open { right: 0; }
 
             .music-toggle-btn {
                 padding: 8px 10px;
@@ -1443,13 +1827,6 @@
                 right: 110px;
                 width: 34px; height: 34px;
                 font-size: 0.7rem;
-            }
-
-            .hack-btn {
-                top: 14px;
-                left: 14px;
-                width: 38px; height: 38px;
-                font-size: 0.95rem;
             }
         }
 
@@ -1516,6 +1893,15 @@
             text-shadow: 0 0 16px rgba(140, 255, 180, 0.9);
         }
 
+        @media (max-width: 500px) {
+            .hack-btn {
+                top: 14px;
+                left: 14px;
+                width: 38px; height: 38px;
+                font-size: 0.95rem;
+            }
+        }
+
         /* ============================================================ */
         /* ОПТИМИЗАЦИЯ ДЛЯ МОБИЛЬНЫХ И СЛАБЫХ УСТРОЙСТВ */
         /* ============================================================ */
@@ -1526,18 +1912,23 @@
             .friend-item:hover,
             .sub-link:hover,
             .keeptime-btn:hover,
+            .hub-tab:hover,
             .gate:hover {
                 transform: none !important;
             }
             .link-item:hover::after,
             .gate:hover::after,
-            .keeptime-btn:hover::after {
-                left: -100% !important;
+            .keeptime-btn:hover::after,
+            .hub-tab:hover::before {
+                left: -120% !important;
             }
             /* на тач-устройствах карточки не приподнимаются */
             .link-item:hover {
                 border-color: rgba(79, 142, 255, 0.3) !important;
                 box-shadow: 0 4px 12px rgba(0, 40, 100, 0.25) !important;
+            }
+            .hub-tab:hover {
+                box-shadow: none;
             }
         }
 
@@ -1576,7 +1967,9 @@
 
             /* упрощаем backdrop-filter на панелях */
             .music-panel,
-            .memory-panel {
+            .memory-panel,
+            .tab-screen,
+            .tab-screen-header {
                 backdrop-filter: blur(10px);
                 -webkit-backdrop-filter: blur(10px);
             }
@@ -1609,6 +2002,13 @@
             }
             .studio { font-size: 1rem; }
             .nick { font-size: 0.9rem; }
+
+            .hub-tab { padding: 0.75rem 0.75rem; gap: 10px; }
+            .hub-tab-icon { width: 40px; height: 40px; font-size: 1rem; border-radius: 12px; }
+            .hub-tab-title { font-size: 0.88rem; }
+            .hub-tab-sub { display: none; }
+            .hub-tab-count { padding: 3px 7px; font-size: 0.62rem; }
+
             .link-item {
                 padding: 0.55rem 0.7rem;
                 font-size: 0.8rem;
@@ -1646,6 +2046,10 @@
             .divider { margin: 0.6rem auto 0.7rem; }
             .nick { font-size: 0.9rem; }
             .sub-nick { margin: 0.4rem 0 0.8rem; font-size: 0.78rem; }
+            .hub-tabs { gap: 0.5rem; margin-bottom: 1rem; }
+            .hub-tab { padding: 0.6rem 0.8rem; }
+            .hub-tab-icon { width: 40px; height: 40px; font-size: 1rem; }
+            .hub-tab-sub { display: none; }
             .links { gap: 0.45rem; margin-bottom: 1rem; }
             .link-item { padding: 0.5rem 0.8rem; }
             .keeptime-block { margin-bottom: 1rem; }
@@ -1667,6 +2071,9 @@
             .keeptime-live .dot,
             .status-badge .dot {
                 animation: none !important;
+            }
+            .tab-screen {
+                clip-path: none !important;
             }
         }
     </style>
@@ -1776,208 +2183,40 @@
 
         <div class="sub-nick">✦ tgk / ds / vk ✦</div>
 
-        <!-- ССЫЛКИ -->
-        <div class="links">
+        <!-- ХАБ-ВКЛАДКИ -->
+        <div class="hub-caption"><span>разделы</span></div>
 
-            <!-- ПЕРВЫЙ БЛОК — ГРАДИЕНТ -->
-            <a href="https://t.me/KVOLT_EVKLID" target="_blank" class="link-item link-gradient">
-                <span class="icon"><i class="fab fa-telegram"></i></span>
-                <span class="label">TGK</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
+        <div class="hub-tabs">
 
-            <a href="https://www.twitch.tv/qwe_gosha" target="_blank" class="link-item link-gradient">
-                <span class="icon"><i class="fab fa-twitch"></i></span>
-                <span class="label">Twitch</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
+            <button type="button" class="hub-tab hub-tab--me" data-tab="me">
+                <span class="hub-tab-icon"><i class="fas fa-id-card"></i></span>
+                <span class="hub-tab-body">
+                    <span class="hub-tab-title">qwe123zxc0909</span>
+                    <span class="hub-tab-sub">tgk · twitch · tiktok · steam · namemc · youtube</span>
+                </span>
+                <span class="hub-tab-count">6</span>
+                <i class="fas fa-chevron-right hub-tab-arrow"></i>
+            </button>
 
-            <a href="https://www.tiktok.com/@qwe123zxc0909?_r=1&_t=ZS-92JrBUFWpiZ" target="_blank" class="link-item link-gradient">
-                <span class="icon"><i class="fab fa-tiktok"></i></span>
-                <span class="label">TikTok</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
+            <button type="button" class="hub-tab hub-tab--staff" data-tab="staff">
+                <span class="hub-tab-icon"><i class="fas fa-crown"></i></span>
+                <span class="hub-tab-body">
+                    <span class="hub-tab-title">~STAFF_STUDIO~</span>
+                    <span class="hub-tab-sub">канал · discord · console · vk · wiki · gears</span>
+                </span>
+                <span class="hub-tab-count">7</span>
+                <i class="fas fa-chevron-right hub-tab-arrow"></i>
+            </button>
 
-            <a href="https://steamcommunity.com/id/qwe123zxc0909/" target="_blank" class="link-item link-gradient">
-                <span class="icon"><i class="fab fa-steam"></i></span>
-                <span class="label">Steam</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://ru.namemc.com/profile/KV0LT.1" target="_blank" class="link-item link-gradient">
-                <span class="icon"><i class="fas fa-user"></i></span>
-                <span class="label">NameMC</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="http://www.youtube.com/@qwegosha" target="_blank" class="link-item link-gradient">
-                <span class="icon"><i class="fab fa-youtube"></i></span>
-                <span class="label">YouTube</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <!-- РАЗДЕЛИТЕЛЬ -->
-            <div class="group-divider">✦ STAFF STUDIO ✦</div>
-
-            <!-- ВТОРОЙ БЛОК — СИНЕ-ЧЁРНЫЙ -->
-            <a href="https://t.me/STAFF_STUDIO_official" target="_blank" class="link-item">
-                <span class="icon"><i class="fas fa-user-tie"></i></span>
-                <span class="label">TGK (канал)</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://discord.gg/QvxtBMxRHv" target="_blank" class="link-item">
-                <span class="icon"><i class="fab fa-discord"></i></span>
-                <span class="label">DSK</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://t.me/Staffconsole" target="_blank" class="link-item">
-                <span class="icon"><i class="fas fa-terminal"></i></span>
-                <span class="label">Console</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://vk.com/club237512200" target="_blank" class="link-item">
-                <span class="icon"><i class="fab fa-vk"></i></span>
-                <span class="label">VK</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://staffstudio.fandom.com/ru/wiki/~STAFF_STUDIO~_%D0%92%D0%B8%D0%BA%D0%B8" target="_blank" class="link-item">
-                <span class="icon"><i class="fas fa-book"></i></span>
-                <span class="label">Wiki</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://qwe123zxc0909.github.io/Gearssite.github.io/" target="_blank" class="link-item">
-                <span class="icon"><i class="fas fa-cogs"></i></span>
-                <span class="label">STAFFBOT/GEARS</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <a href="https://qwe123zxc0909.github.io/SSdownload.github.io/" target="_blank" class="link-item">
-                <span class="icon"><i class="fas fa-cloud-download-alt"></i></span>
-                <span class="label">SS DOWNLOAD</span>
-                <i class="fas fa-arrow-right arrow"></i>
-            </a>
-
-            <!-- РАЗДЕЛИТЕЛЬ — ДРУЗЬЯ (чёрный) -->
-            <div class="group-divider-black"><span class="gd-text">✦ друзья ✦</span></div>
-
-            <!-- Wested_Mas — одна ссылка, без стрелки -->
-            <a href="https://t.me/westedmas" target="_blank" class="link-item friend-item">
-                <span class="icon"><i class="fab fa-telegram"></i></span>
-                <span class="label">Wested_Mas</span>
-            </a>
-
-            <!-- Tina_Chan — несколько ссылок, раскрывается -->
-            <div class="friend-group">
-                <div class="link-item friend-item" data-toggle="friend">
-                    <span class="icon"><i class="fas fa-user"></i></span>
-                    <span class="label">Tina_Chan</span>
-                    <i class="fas fa-chevron-right chevron"></i>
-                </div>
-                <div class="friend-sublinks"><div class="sublinks-inner">
-                    <a href="https://t.me/makarunchikchan" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-telegram"></i></span>
-                        <span class="sub-label">Telegram</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                    <a href="https://vk.com/monarxist01" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-vk"></i></span>
-                        <span class="sub-label">VK</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@Tina_CHAN011" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-youtube"></i></span>
-                        <span class="sub-label">YouTube</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                </div></div>
-            </div>
-
-            <!-- Kirisha — одна ссылка, без стрелки -->
-            <a href="https://t.me/kirishaaa_7" target="_blank" class="link-item friend-item">
-                <span class="icon"><i class="fab fa-telegram"></i></span>
-                <span class="label">Kirisha</span>
-            </a>
-
-            <!-- Demenca — несколько ссылок, раскрывается -->
-            <div class="friend-group">
-                <div class="link-item friend-item" data-toggle="friend">
-                    <span class="icon"><i class="fas fa-user"></i></span>
-                    <span class="label">Demenca</span>
-                    <i class="fas fa-chevron-right chevron"></i>
-                </div>
-                <div class="friend-sublinks"><div class="sublinks-inner">
-                    <a href="https://t.me/demensa777" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-telegram"></i></span>
-                        <span class="sub-label">Telegram</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                    <a href="https://www.twitch.tv/demensa777" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-twitch"></i></span>
-                        <span class="sub-label">Twitch</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                </div></div>
-            </div>
-
-            <!-- Gears_404 — одна ссылка, без стрелки -->
-            <a href="https://t.me/Gears_404_sam" target="_blank" class="link-item friend-item">
-                <span class="icon"><i class="fab fa-telegram"></i></span>
-                <span class="label">Gears_404</span>
-            </a>
-
-            <!-- _AVEEL_ — одна ссылка, без стрелки -->
-            <a href="https://t.me/kystarnikShAveela" target="_blank" class="link-item friend-item">
-                <span class="icon"><i class="fab fa-telegram"></i></span>
-                <span class="label">_AVEEL_</span>
-            </a>
-
-            <!-- Eniz — несколько ссылок, раскрывается -->
-            <div class="friend-group">
-                <div class="link-item friend-item" data-toggle="friend">
-                    <span class="icon"><i class="fas fa-user"></i></span>
-                    <span class="label">Eniz</span>
-                    <i class="fas fa-chevron-right chevron"></i>
-                </div>
-                <div class="friend-sublinks"><div class="sublinks-inner">
-                    <a href="https://t.me/eniz_zip" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-telegram"></i></span>
-                        <span class="sub-label">Telegram</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                    <a href="https://www.twitch.tv/eniz_s" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-twitch"></i></span>
-                        <span class="sub-label">Twitch</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                    <a href="https://youtube.com/@enizs" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-youtube"></i></span>
-                        <span class="sub-label">YouTube · @enizs</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                    <a href="https://youtube.com/@sti_animation" target="_blank" class="sub-link">
-                        <span class="sub-icon"><i class="fab fa-youtube"></i></span>
-                        <span class="sub-label">YouTube · @sti_animation</span>
-                        <i class="fas fa-arrow-right arrow"></i>
-                    </a>
-                </div></div>
-            </div>
-
-            <!-- Iverna — одна ссылка, без стрелки -->
-            <a href="https://t.me/ivetntgk" target="_blank" class="link-item friend-item">
-                <span class="icon"><i class="fab fa-telegram"></i></span>
-                <span class="label">Iverna</span>
-            </a>
-
-            <!-- SilRays — одна ссылка, без стрелки -->
-            <a href="https://t.me/SilRays" target="_blank" class="link-item friend-item">
-                <span class="icon"><i class="fab fa-telegram"></i></span>
-                <span class="label">SilRays</span>
-            </a>
+            <button type="button" class="hub-tab hub-tab--friends" data-tab="friends">
+                <span class="hub-tab-icon"><i class="fas fa-users"></i></span>
+                <span class="hub-tab-body">
+                    <span class="hub-tab-title">Друзья</span>
+                    <span class="hub-tab-sub">9 друзей · контакты и каналы</span>
+                </span>
+                <span class="hub-tab-count">9</span>
+                <i class="fas fa-chevron-right hub-tab-arrow"></i>
+            </button>
 
         </div>
 
@@ -2011,6 +2250,267 @@
         </div>
 
     </div>
+
+    <!-- ============================================================ -->
+    <!-- ПОЛНОЭКРАННЫЙ РАЗДЕЛ: qwe123zxc0909 -->
+    <!-- ============================================================ -->
+    <section class="tab-screen" id="screenMe" data-screen="me" aria-hidden="true">
+        <div class="tab-screen-header">
+            <button type="button" class="tab-back" data-close-tab aria-label="Назад">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="tab-screen-heading">
+                <span class="tab-screen-kicker">личные ссылки</span>
+                <h2 class="tab-screen-title">qwe123zxc0909</h2>
+            </div>
+            <span class="tab-screen-count">6</span>
+        </div>
+        <div class="tab-screen-scroll">
+            <div class="tab-screen-body">
+                <div class="links">
+
+                    <a href="https://t.me/KVOLT_EVKLID" target="_blank" class="link-item link-gradient">
+                        <span class="icon"><i class="fab fa-telegram"></i></span>
+                        <span class="label">TGK</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://www.twitch.tv/qwe_gosha" target="_blank" class="link-item link-gradient">
+                        <span class="icon"><i class="fab fa-twitch"></i></span>
+                        <span class="label">Twitch</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@qwe123zxc0909?_r=1&_t=ZS-92JrBUFWpiZ" target="_blank" class="link-item link-gradient">
+                        <span class="icon"><i class="fab fa-tiktok"></i></span>
+                        <span class="label">TikTok</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://steamcommunity.com/id/qwe123zxc0909/" target="_blank" class="link-item link-gradient">
+                        <span class="icon"><i class="fab fa-steam"></i></span>
+                        <span class="label">Steam</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://ru.namemc.com/profile/KV0LT.1" target="_blank" class="link-item link-gradient">
+                        <span class="icon"><i class="fas fa-user"></i></span>
+                        <span class="label">NameMC</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="http://www.youtube.com/@qwegosha" target="_blank" class="link-item link-gradient">
+                        <span class="icon"><i class="fab fa-youtube"></i></span>
+                        <span class="label">YouTube</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ПОЛНОЭКРАННЫЙ РАЗДЕЛ: ~STAFF_STUDIO~ -->
+    <!-- ============================================================ -->
+    <section class="tab-screen" id="screenStaff" data-screen="staff" aria-hidden="true">
+        <div class="tab-screen-header">
+            <button type="button" class="tab-back" data-close-tab aria-label="Назад">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="tab-screen-heading">
+                <span class="tab-screen-kicker">официальные ссылки</span>
+                <h2 class="tab-screen-title">~STAFF_STUDIO~</h2>
+            </div>
+            <span class="tab-screen-count">7</span>
+        </div>
+        <div class="tab-screen-scroll">
+            <div class="tab-screen-body">
+                <div class="links">
+
+                    <a href="https://t.me/STAFF_STUDIO_official" target="_blank" class="link-item">
+                        <span class="icon"><i class="fas fa-user-tie"></i></span>
+                        <span class="label">TGK (канал)</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://discord.gg/QvxtBMxRHv" target="_blank" class="link-item">
+                        <span class="icon"><i class="fab fa-discord"></i></span>
+                        <span class="label">DSK</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://t.me/Staffconsole" target="_blank" class="link-item">
+                        <span class="icon"><i class="fas fa-terminal"></i></span>
+                        <span class="label">Console</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://vk.com/club237512200" target="_blank" class="link-item">
+                        <span class="icon"><i class="fab fa-vk"></i></span>
+                        <span class="label">VK</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://staffstudio.fandom.com/ru/wiki/~STAFF_STUDIO~_%D0%92%D0%B8%D0%BA%D0%B8" target="_blank" class="link-item">
+                        <span class="icon"><i class="fas fa-book"></i></span>
+                        <span class="label">Wiki</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://qwe123zxc0909.github.io/Gearssite.github.io/" target="_blank" class="link-item">
+                        <span class="icon"><i class="fas fa-cogs"></i></span>
+                        <span class="label">STAFFBOT/GEARS</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                    <a href="https://qwe123zxc0909.github.io/SSdownload.github.io/" target="_blank" class="link-item">
+                        <span class="icon"><i class="fas fa-cloud-download-alt"></i></span>
+                        <span class="label">SS DOWNLOAD</span>
+                        <i class="fas fa-arrow-right arrow"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ПОЛНОЭКРАННЫЙ РАЗДЕЛ: ДРУЗЬЯ -->
+    <!-- ============================================================ -->
+    <section class="tab-screen" id="screenFriends" data-screen="friends" aria-hidden="true">
+        <div class="tab-screen-header">
+            <button type="button" class="tab-back" data-close-tab aria-label="Назад">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="tab-screen-heading">
+                <span class="tab-screen-kicker">контакты</span>
+                <h2 class="tab-screen-title">Друзья</h2>
+            </div>
+            <span class="tab-screen-count">9</span>
+        </div>
+        <div class="tab-screen-scroll">
+            <div class="tab-screen-body">
+                <div class="links">
+
+                    <!-- Wested_Mas — одна ссылка, без стрелки -->
+                    <a href="https://t.me/westedmas" target="_blank" class="link-item friend-item">
+                        <span class="icon"><i class="fab fa-telegram"></i></span>
+                        <span class="label">Wested_Mas</span>
+                    </a>
+
+                    <!-- Tina_Chan — несколько ссылок, раскрывается -->
+                    <div class="friend-group">
+                        <div class="link-item friend-item" data-toggle="friend">
+                            <span class="icon"><i class="fas fa-user"></i></span>
+                            <span class="label">Tina_Chan</span>
+                            <i class="fas fa-chevron-right chevron"></i>
+                        </div>
+                        <div class="friend-sublinks"><div class="sublinks-inner">
+                            <a href="https://t.me/makarunchikchan" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-telegram"></i></span>
+                                <span class="sub-label">Telegram</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                            <a href="https://vk.com/monarxist01" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-vk"></i></span>
+                                <span class="sub-label">VK</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@Tina_CHAN011" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-youtube"></i></span>
+                                <span class="sub-label">YouTube</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                        </div></div>
+                    </div>
+
+                    <!-- Kirisha — одна ссылка, без стрелки -->
+                    <a href="https://t.me/kirishaaa_7" target="_blank" class="link-item friend-item">
+                        <span class="icon"><i class="fab fa-telegram"></i></span>
+                        <span class="label">Kirisha</span>
+                    </a>
+
+                    <!-- Demenca — несколько ссылок, раскрывается -->
+                    <div class="friend-group">
+                        <div class="link-item friend-item" data-toggle="friend">
+                            <span class="icon"><i class="fas fa-user"></i></span>
+                            <span class="label">Demenca</span>
+                            <i class="fas fa-chevron-right chevron"></i>
+                        </div>
+                        <div class="friend-sublinks"><div class="sublinks-inner">
+                            <a href="https://t.me/demensa777" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-telegram"></i></span>
+                                <span class="sub-label">Telegram</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                            <a href="https://www.twitch.tv/demensa777" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-twitch"></i></span>
+                                <span class="sub-label">Twitch</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                        </div></div>
+                    </div>
+
+                    <!-- Gears_404 — одна ссылка, без стрелки -->
+                    <a href="https://t.me/Gears_404_sam" target="_blank" class="link-item friend-item">
+                        <span class="icon"><i class="fab fa-telegram"></i></span>
+                        <span class="label">Gears_404</span>
+                    </a>
+
+                    <!-- _AVEEL_ — одна ссылка, без стрелки -->
+                    <a href="https://t.me/kystarnikShAveela" target="_blank" class="link-item friend-item">
+                        <span class="icon"><i class="fab fa-telegram"></i></span>
+                        <span class="label">_AVEEL_</span>
+                    </a>
+
+                    <!-- Eniz — несколько ссылок, раскрывается -->
+                    <div class="friend-group">
+                        <div class="link-item friend-item" data-toggle="friend">
+                            <span class="icon"><i class="fas fa-user"></i></span>
+                            <span class="label">Eniz</span>
+                            <i class="fas fa-chevron-right chevron"></i>
+                        </div>
+                        <div class="friend-sublinks"><div class="sublinks-inner">
+                            <a href="https://t.me/eniz_zip" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-telegram"></i></span>
+                                <span class="sub-label">Telegram</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                            <a href="https://www.twitch.tv/eniz_s" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-twitch"></i></span>
+                                <span class="sub-label">Twitch</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                            <a href="https://youtube.com/@enizs" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-youtube"></i></span>
+                                <span class="sub-label">YouTube · @enizs</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                            <a href="https://youtube.com/@sti_animation" target="_blank" class="sub-link">
+                                <span class="sub-icon"><i class="fab fa-youtube"></i></span>
+                                <span class="sub-label">YouTube · @sti_animation</span>
+                                <i class="fas fa-arrow-right arrow"></i>
+                            </a>
+                        </div></div>
+                    </div>
+
+                    <!-- Iverna — одна ссылка, без стрелки -->
+                    <a href="https://t.me/ivetntgk" target="_blank" class="link-item friend-item">
+                        <span class="icon"><i class="fab fa-telegram"></i></span>
+                        <span class="label">Iverna</span>
+                    </a>
+
+                    <!-- SilRays — одна ссылка, без стрелки -->
+                    <a href="https://t.me/SilRays" target="_blank" class="link-item friend-item">
+                        <span class="icon"><i class="fab fa-telegram"></i></span>
+                        <span class="label">SilRays</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ОВЕРЛЕЙ ПЕРЕХОДА (варп) -->
     <div class="transition-overlay" id="transitionOverlay">
@@ -2098,6 +2598,94 @@
                 bgInterval = null;
             } else if (enableBgRotation) {
                 bgInterval = setInterval(changeBackground, 10000);
+            }
+        });
+
+        // ================================================================
+        // ВКЛАДКИ РАЗДЕЛОВ — РАЗВОРАЧИВАЮТСЯ НА ВЕСЬ ЭКРАН
+        // ================================================================
+        const tabScreens = document.querySelectorAll('.tab-screen');
+        let activeScreen = null;
+        let activeTab = null;
+        let isClosingScreen = false;
+
+        function openScreen(tab, key) {
+            if (activeScreen) return;
+
+            const screen = document.querySelector(`.tab-screen[data-screen="${key}"]`);
+            if (!screen) return;
+
+            // стартуем из прямоугольника нажатой вкладки
+            const r = tab.getBoundingClientRect();
+            screen.style.transition = 'none';
+            screen.style.clipPath = `inset(${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px round 20px)`;
+            screen.classList.add('open');
+            screen.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('screen-open');
+            activeScreen = screen;
+            activeTab = tab;
+
+            // принудительный reflow, чтобы анимация clip-path стартовала с нужной точки
+            void screen.offsetWidth;
+
+            screen.style.transition = 'clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1)';
+            screen.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
+
+            const back = screen.querySelector('.tab-back');
+            if (back) setTimeout(() => back.focus({ preventScroll: true }), 120);
+        }
+
+        function closeScreen() {
+            if (!activeScreen || isClosingScreen) return;
+            isClosingScreen = true;
+
+            const screen = activeScreen;
+            const tab = activeTab;
+            const r = tab ? tab.getBoundingClientRect() : { top: 0, right: window.innerWidth, bottom: window.innerHeight, left: 0 };
+
+            screen.style.transition = 'clip-path 0.42s cubic-bezier(0.76, 0, 0.24, 1)';
+            screen.style.clipPath = `inset(${Math.max(0, r.top)}px ${Math.max(0, window.innerWidth - r.right)}px ${Math.max(0, window.innerHeight - r.bottom)}px ${Math.max(0, r.left)}px round 20px)`;
+
+            const finish = () => {
+                if (activeScreen !== screen) return;
+                screen.removeEventListener('transitionend', onEnd);
+                screen.classList.remove('open');
+                screen.setAttribute('aria-hidden', 'true');
+                screen.style.transition = 'none';
+                screen.style.clipPath = '';
+                document.body.classList.remove('screen-open');
+                activeScreen = null;
+                activeTab = null;
+                isClosingScreen = false;
+                if (tab) tab.focus({ preventScroll: true });
+            };
+
+            const onEnd = (e) => {
+                if (e.propertyName === 'clip-path') finish();
+            };
+
+            screen.addEventListener('transitionend', onEnd);
+            // страховка, если transitionend не сработает
+            setTimeout(finish, 650);
+        }
+
+        document.querySelectorAll('.hub-tab').forEach(tab => {
+            tab.addEventListener('click', () => openScreen(tab, tab.dataset.tab));
+        });
+
+        document.querySelectorAll('[data-close-tab]').forEach(btn => {
+            btn.addEventListener('click', closeScreen);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeScreen();
+        });
+
+        // если экран раздела открыт и окно меняет размер — clip-path сбрасываем на полный экран
+        window.addEventListener('resize', () => {
+            if (activeScreen) {
+                activeScreen.style.transition = 'none';
+                activeScreen.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
             }
         });
 
